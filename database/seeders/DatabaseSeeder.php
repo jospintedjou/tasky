@@ -15,20 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create 3 admins
-        $admins = User::factory(3)->admin()->create();
-
-        // Create 3 managers  
-        $managers = User::factory(3)->manager()->create();
-
-        // Create 5 regular users
-        $users = User::factory(5)->user()->create();
+        // Seed users using dedicated seeders
+        $this->call([
+            AdminSeeder::class,
+            ManagerSeeder::class,
+            UserSeeder::class,
+        ]);
 
         // Get all users for random assignment
         $allUsers = User::all();
-
-        // Create 5 projects with random creators (admins or managers preferred)
-        $projectCreators = $admins->concat($managers);
+        
+        // Get admins and managers for project creation
+        $projectCreators = User::whereIn('role', ['admin', 'manager'])->get();
         $projects = collect();
         
         for ($i = 0; $i < 5; $i++) {
@@ -62,25 +60,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Create a default admin user for testing
-        User::factory()->admin()->create([
-            'name' => 'Admin User',
-            'email' => 'admin@tasky.com',
-            'password' => bcrypt('password'),
-        ]);
-
-        // Create a default manager user for testing
-        User::factory()->manager()->create([
-            'name' => 'Manager User',
-            'email' => 'manager@tasky.com',
-            'password' => bcrypt('password'),
-        ]);
-
-        // Create a default regular user for testing
-        User::factory()->user()->create([
-            'name' => 'Regular User',
-            'email' => 'user@tasky.com',
-            'password' => bcrypt('password'),
-        ]);
+        // Users are already created by the dedicated seeders above
     }
 }

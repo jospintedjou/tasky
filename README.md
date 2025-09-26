@@ -1,60 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tasky - Project Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive Laravel-based project management system with role-based access control, task management, and API functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Role-Based Access Control**: Admin, Manager, and User roles with specific permissions
+- **Project Management**: Create, update, delete projects (Admin only)  
+- **Task Management**: Create, assign, and track tasks with status updates
+- **Comment System**: Add comments to tasks for better collaboration
+- **RESTful API**: Complete API with authentication and authorization
+- **Comprehensive Testing**: 49 tests covering all functionality
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Installation & Setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Clone the Repository
+```bash
+git clone <repository-url>
+cd tasky
+```
 
-## Learning Laravel
+### 2. Install Dependencies
+```bash
+composer install
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. Environment Configuration
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 4. Database Setup
+```bash
+# Create and run migrations
+php artisan migrate
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Seed the database with demo data
+php artisan db:seed
+```
 
-## Laravel Sponsors
+### 5. Start Development Server
+```bash
+php artisan serve
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+The application will be available at `http://localhost:8000`
 
-### Premium Partners
+## Demo Users
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+After seeding, you can login with these demo accounts:
 
-## Contributing
+### Admins
+- **admin@tasky.com** / admin123
+- **sarah.admin@tasky.com** / admin123  
+- **michael.admin@tasky.com** / admin123
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Managers
+- **emily.manager@tasky.com** / manager123
+- **david.manager@tasky.com** / manager123
+- **lisa.manager@tasky.com** / manager123
 
-## Code of Conduct
+### Users
+- **john.user@tasky.com** / user123
+- **jane.user@tasky.com** / user123
+- **alex.user@tasky.com** / user123
+- **maria.user@tasky.com** / user123
+- **chris.user@tasky.com** / user123
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## API Documentation
 
-## Security Vulnerabilities
+### Authentication
+All API endpoints require authentication using Laravel Sanctum.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### Login
+```http
+POST /api/login
+Content-Type: application/json
+
+{
+    "email": "admin@tasky.com",
+    "password": "admin123"
+}
+```
+
+#### Register
+```http
+POST /api/register
+Content-Type: application/json
+
+{
+    "name": "New User",
+    "email": "user@example.com", 
+    "password": "password",
+    "password_confirmation": "password"
+}
+```
+
+#### Logout
+```http
+POST /api/logout
+Authorization: Bearer {token}
+```
+
+### Projects & Tasks
+
+#### List Projects
+```http
+GET /api/projects
+Authorization: Bearer {token}
+```
+
+#### Create Task (Manager only)
+```http
+POST /api/projects/{project_id}/tasks
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+    "title": "New Task",
+    "description": "Task description",
+    "assigned_to": 1,
+    "status": "pending",
+    "due_date": "2025-12-31"
+}
+```
+
+#### Add Comment to Task
+```http
+POST /api/tasks/{task_id}/comments
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+    "content": "This is a comment on the task"
+}
+```
+
+## Testing
+
+Run the test suite:
+```bash
+# Run all tests
+php artisan test
+
+# Test Coverage: 49 tests with 191 assertions
+```
+
+## User Roles & Permissions
+
+### Admin
+- Create, update, delete projects
+- Full system access
+
+### Manager  
+- Create, assign, and manage tasks
+- Update any task
+
+### User
+- View assigned tasks
+- Update own tasks
+- Add comments
 
 ## License
 
